@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jamejoe.github.io/awiz-games/sitemap.xml
