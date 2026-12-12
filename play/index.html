@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#151b18">
+<title>최사장네 분식집 · 체험하기 | K-Snack Merge mini demo</title>
+<meta name="description" content="최사장네 분식집(K-Snack Merge)을 브라우저에서 1분 동안 맛보기. 재료를 합쳐 손님에게 대접해 보세요. Try a 1-minute demo of K-Snack Merge in your browser.">
+<meta property="og:title" content="최사장네 분식집 · 1분 체험하기 / K-Snack Merge mini demo"><meta property="og:image" content="https://jamejoe.github.io/awiz-games/assets/hero.webp"><meta property="og:type" content="website">
+<link rel="canonical" href="https://jamejoe.github.io/awiz-games/play/"><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#151b18;color:#2a241c;font-family:'Noto Sans KR','Hiragino Sans','Yu Gothic',system-ui,sans-serif;overscroll-behavior:none}
+body{display:flex;justify-content:center}
+.app{width:100%;max-width:460px;min-height:100%;display:flex;flex-direction:column;background:linear-gradient(#f6d9a8,#f3ead8 38%);position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#2b1d12;color:#fff;font-size:13px}
+.top a{color:#ffd08a;text-decoration:none;font-weight:700}
+.stat{display:flex;gap:10px;font-weight:800}.stat span{background:#ffffff1f;border-radius:99px;padding:4px 10px}
+.title{text-align:center;padding:8px 10px 2px;font-weight:900;font-size:17px;color:#5b3415}
+.sub{text-align:center;font-size:12px;color:#7b5a3a;min-height:18px;padding:0 10px}
+.custs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 10px 6px}
+.cust{position:relative;height:150px;border-radius:16px;background:#fff7e8;border:2px solid #edd3a6;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden;transition:transform .25s,opacity .25s}
+.cust img.face{height:112px;width:auto;object-fit:contain;pointer-events:none}
+.cust .nm{font-size:11px;font-weight:800;color:#5b3415;background:#ffe2b3;width:100%;text-align:center;padding:3px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bub{position:absolute;top:5px;right:5px;width:54px;height:54px;border-radius:14px;background:#fff;border:2px solid #f0b45c;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px #0002;pointer-events:none}
+.bub img{width:42px;height:42px;object-fit:contain}
+.cust.ready{border-color:#4caf50;box-shadow:0 0 0 3px #4caf5055}.cust.ready .bub{border-color:#4caf50;animation:bob .9s infinite}
+.cust.ready .bub:after{content:'✓';position:absolute;bottom:-7px;right:-7px;background:#4caf50;color:#fff;font-size:11px;font-weight:900;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cust.leave{transform:translateY(-12px);opacity:0}.cust.enter{transform:translateY(14px);opacity:0}
+.say{position:absolute;left:6px;right:6px;top:62px;background:#5b3415;color:#fff;font-size:11px;border-radius:10px;padding:5px 6px;text-align:center;font-weight:700}
+.board{margin:4px 10px 0;padding:8px;background:#c98a4b;border-radius:18px;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;box-shadow:inset 0 3px 0 #0001}
+.cell{aspect-ratio:1;background:#f4e3c6;border-radius:12px;position:relative;display:flex;align-items:center;justify-content:center}
+.cell.hot{background:#fff3c4;box-shadow:0 0 0 3px #ffc65c inset}
+.it{width:88%;height:88%;object-fit:contain;touch-action:none;cursor:grab;filter:drop-shadow(0 2px 2px #0003)}
+.it.pop{animation:pop .28s}.it.glow{animation:glow .9s infinite}
+.lv{position:absolute;left:4px;bottom:3px;font-size:9px;font-weight:900;color:#8a5a2b;pointer-events:none}
+.gen{width:92%;height:92%;object-fit:contain;cursor:pointer;filter:drop-shadow(0 3px 2px #0004)}
+.cell.genc{background:#ffdca0}.cell.genc.hint{animation:pulse 1s infinite}
+.ghost{position:fixed;width:64px;height:64px;pointer-events:none;z-index:50;transform:translate(-50%,-60%) scale(1.15);object-fit:contain;filter:drop-shadow(0 6px 6px #0005)}
+.bottom{margin-top:auto;padding:12px 12px 16px;text-align:center;font-size:11px;color:#8a7458}
+.bottom a{color:#8a5a2b}
+.fly{position:fixed;z-index:60;font-weight:900;color:#e88a00;font-size:18px;pointer-events:none;animation:fly .9s forwards;text-shadow:0 1px 0 #fff}
+.end{position:absolute;inset:0;background:#151b18e6;display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
+.end.on{display:flex}
+.card{background:#fff8ec;border-radius:22px;padding:22px 18px;text-align:center;max-width:360px;width:100%}
+.card img{height:150px}.card h2{font-size:21px;color:#5b3415;margin:8px 0}.card p{font-size:14px;line-height:1.6;color:#5c4a35}
+.btn{display:block;margin-top:14px;padding:14px;border-radius:14px;background:#f29a2e;color:#fff;font-weight:900;font-size:16px;text-decoration:none;border:0;width:100%;cursor:pointer}
+.btn.ghostb{background:transparent;color:#8a5a2b;border:2px solid #e2c49a;font-size:14px;padding:10px;margin-top:8px}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@keyframes glow{50%{filter:drop-shadow(0 0 8px #ffb300)}}
+@keyframes pulse{50%{box-shadow:0 0 0 4px #ff9f1a inset}}
+@keyframes fly{to{transform:translateY(-60px);opacity:0}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="top"><a id="back" href="../">← AWIZ</a><div class="stat"><span id="en">⚡ 40</span><span id="co">🪙 0</span><span id="sv">🙂 0/6</span></div></div>
+  <div class="title" id="ttl"></div>
+  <div class="sub" id="hint"></div>
+  <div class="custs" id="custs"></div>
+  <div class="board" id="board"></div>
+  <div class="bottom"><span id="note"></span><br><a id="store" target="_blank" rel="noopener"></a></div>
+  <div class="end" id="end"><div class="card"><img id="endImg" src="../assets/chars/choi.webp" alt=""><h2 id="endH"></h2><p id="endP"></p><a class="btn" id="endPlay" target="_blank" rel="noopener"></a><button class="btn ghostb" id="again"></button></div></div>
+</div>
+<script>
+'use strict';
+const qs=new URLSearchParams(location.search);
+let L=(qs.get('lang')||(navigator.language||'ko')).slice(0,2);if(!['ko','en','ja'].includes(L))L='en';
+const I={ko:0,en:1,ja:2}[L];document.documentElement.lang=L;
+const TX={
+ ttl:['최사장네 분식집 · 1분 체험','K-Snack Merge · 1-minute taste','韓国屋台マージ・1分体験'],
+ h0:['재료 상자를 눌러 보세요!','Tap an ingredient box!','材料の箱をタップしてね！'],
+ h1:['같은 음식끼리 끌어다 합쳐요','Drag matching food together to merge','同じ料理をドラッグして合わせよう'],
+ h2:['주문한 음식을 손님에게 끌어다 주세요','Drag the order to the guest','注文の料理をお客さんへドラッグ'],
+ h3:['초록 표시 손님을 누르면 바로 대접!','Tap a guest with a green check to serve','緑のチェックのお客さんをタップで提供！'],
+ noE:['에너지가 부족해요','Out of energy','エネルギー不足'],full:['판이 꽉 찼어요! 합쳐서 자리를 만들어요','Board is full! Merge to make room','盤がいっぱい！合わせて空けよう'],
+ note:['실제 게임을 간단히 줄인 맛보기입니다.','A simplified taste of the real game.','実際のゲームを簡単にした体験版です。'],
+ store:['Google Play에서 보기 ↗','View on Google Play ↗','Google Playで見る ↗'],
+ winH:['오늘 장사 끝!','Shop closed for today!','本日の営業終了！'],
+ winP:['손님 6명을 모두 대접했어요.\n게임에서는 손님마다 이야기가 있고, 가게를 꾸미고 키울 수 있어요.','You served all 6 guests.\nIn the game, every guest has a story, and you can decorate and grow your shop.','6人のお客さんをもてなしました。\nゲームではお客さんごとに物語があり、お店を飾って育てられます。'],
+ outH:['에너지가 다 떨어졌어요','Out of energy!','エネルギー切れ！'],
+ outP:['체험판은 여기까지예요.\n이어서 하려면 게임에서 만나요!','That is all for the demo.\nPick up where you left off in the game!','体験版はここまで。\n続きはゲームで！'],
+ play:['Google Play에서 이어서 하기','Continue on Google Play','Google Playで続きを遊ぶ'],
+ again:['다시 하기 ↺','Play again ↺','もう一度 ↺'],coin:['코인','coins','コイン'],
+ back:['← 홈','← Home','← ホーム'],
+};
+const t=k=>TX[k][I];
+const PLAY='https://play.google.com/store/apps/details?id=com.awiz.ksnack&referrer=utm_source%3Dwebsite_play_'+L;
+const GUESTS=[['elder',['김할매','Granny Kim','キムばあちゃん']],['student',['김철수','Cheolsu','チョルス']],['office',['이대리','Mr. Lee','イ代理']],['schoolgirl',['한소윤','Soyun','ソユン']],['nurse',['양간호사','Nurse Yang','ヤン看護師']],['glutton',['왕대식','Daesik','デシク']],['tourist',['엠마','Emma','エマ']],['busan',['부산 이모','Busan Auntie','釜山のおばちゃん']],['maid',['유나','Yuna','ユナ']],['doctor',['정선생','Dr. Jeong','チョン先生']]];
+const THANKS=[['잘 먹을게요!','Thank you!','いただきます！'],['이 맛이야!','That\'s the taste!','この味！'],['또 올게요~','I\'ll be back~','また来ます〜'],['최고예요!','The best!','最高！']];
+const MAX=5,GOAL=6,COLS=5,ROWS=6;
+let cells,energy,coins,served,custs,queue,step,busy;
+const $=s=>document.querySelector(s);
+const img=(c,l)=>`img/${c}${l}.webp`;
+function init(){
+ $('#ttl').textContent=t('ttl');$('#note').textContent=t('note');$('#store').textContent=t('store');$('#store').href=PLAY;$('#back').textContent=t('back');
+ $('#back').href=L==='ko'?'../':'../'+L+'/';$('#endPlay').textContent=t('play');$('#endPlay').href=PLAY;$('#again').textContent=t('again');
+ cells=Array(COLS*ROWS).fill(null);cells[27]={g:'flour'};cells[28]={g:'rice'};
+ [[0,'flour',1],[4,'rice',1]].forEach(([i,c,l])=>cells[i]={c,l});
+ energy=40;coins=0;served=0;step=0;busy=false;
+ queue=GUESTS.slice().sort(()=>Math.random()-.5);
+ const first=[['flour',2],['rice',2],['flour',3]];
+ custs=[0,1,2].map(k=>mkCust(first[k]));
+ $('#end').classList.remove('on');renderAll();hint();
+}
+function mkCust(order){const g=queue.shift();queue.push(g);if(!order){const c=Math.random()<.5?'flour':'rice';const r=Math.random();order=[c,r<.45?2:r<.85?3:4]}return{id:g[0],nm:g[1][I],c:order[0],l:order[1],say:''}}
+function renderAll(){renderBoard();renderCusts();renderStat()}
+function renderStat(){$('#en').textContent='⚡ '+energy;$('#co').textContent='🪙 '+coins;$('#sv').textContent='🙂 '+served+'/'+GOAL}
+function renderBoard(){
+ const b=$('#board');b.innerHTML='';
+ cells.forEach((x,i)=>{const d=document.createElement('div');d.className='cell';d.dataset.cell=i;
+  if(x&&x.g){d.classList.add('genc');if(step===0)d.classList.add('hint');const im=new Image();im.src=img('gen_',x.g);im.className='gen';im.alt='';im.onclick=()=>spawn(i);d.append(im)}
+  else if(x){const im=new Image();im.src=img(x.c,x.l);im.className='it'+(x.n?' pop':'')+(wanted(x)?' glow':'');im.alt='';im.dataset.i=i;x.n=0;bindDrag(im,i);d.append(im);const s=document.createElement('span');s.className='lv';s.textContent='Lv'+x.l;d.append(s)}
+  b.append(d)});
+}
+function wanted(x){return custs.some(c=>c.c===x.c&&c.l===x.l)}
+function renderCusts(){
+ const w=$('#custs');w.innerHTML='';
+ custs.forEach((c,k)=>{const d=document.createElement('div');d.className='cust'+(c.anim?' '+c.anim:'')+(has(c)>=0?' ready':'');d.dataset.cust=k;
+  d.innerHTML=`<div class="bub"><img src="${img(c.c,c.l)}" alt=""></div><img class="face" src="../assets/chars/${c.id}.webp" alt=""><div class="nm">${c.nm}</div>`+(c.say?`<div class="say">${c.say}</div>`:'');
+  d.onclick=()=>{const i=has(c);if(i>=0)serve(k,i,d)};w.append(d);c.anim='';});
+}
+function has(c){return cells.findIndex(x=>x&&!x.g&&x.c===c.c&&x.l===c.l)}
+function hint(m){const h=$('#hint');if(m){h.textContent=m;return}h.textContent=step===0?t('h0'):step===1?t('h1'):step===2?t('h2'):t('h3')}
+function spawn(gi){
+ if(busy)return;if(energy<=0){hint(t('noE'));return over(false)}
+ const c=cells[gi].g;const r=Math.floor(gi/COLS),q=gi%COLS;
+ const empty=cells.map((x,i)=>x?null:i).filter(i=>i!==null).sort((a,b)=>Math.hypot(Math.floor(a/COLS)-r,a%COLS-q)-Math.hypot(Math.floor(b/COLS)-r,b%COLS-q));
+ if(!empty.length){hint(t('full'));return}
+ energy--;cells[empty[0]]={c,l:1,n:1};
+ if(step===0&&cells.filter(x=>x&&!x.g).length>=3)step=1;
+ renderAll();hint();if(energy<=0)setTimeout(()=>over(false),900);
+}
+function bindDrag(el,i){
+ el.addEventListener('pointerdown',e=>{if(busy)return;e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}
+  const sx=e.clientX,sy=e.clientY;let g=null,last=null;
+  const mv=ev=>{if(!g&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){g=new Image();g.src=el.src;g.className='ghost';document.body.append(g);el.style.opacity=.3}
+   if(g){g.style.left=ev.clientX+'px';g.style.top=ev.clientY+'px';const tg=target(ev);if(last&&last!==tg)last.classList.remove('hot');if(tg&&tg.dataset.cell)tg.classList.add('hot');last=tg}};
+  const up=ev=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);if(last)last.classList.remove('hot');
+   if(!g){tapItem(i);return}g.remove();el.style.opacity=1;drop(i,target(ev))};
+  el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
+}
+function target(ev){const els=document.elementsFromPoint(ev.clientX,ev.clientY);for(const x of els){const c=x.closest&&x.closest('[data-cell],[data-cust]');if(c)return c}return null}
+function tapItem(i){const x=cells[i];const k=custs.findIndex(c=>c.c===x.c&&c.l===x.l);if(k>=0)serve(k,i,$(`[data-cust="${k}"]`))}
+function drop(i,tg){
+ if(!tg)return renderBoard();const x=cells[i];
+ if(tg.dataset.cust!==undefined){const k=+tg.dataset.cust,c=custs[k];if(c.c===x.c&&c.l===x.l)return serve(k,i,tg);return renderBoard()}
+ const j=+tg.dataset.cell;if(j===i)return renderBoard();const y=cells[j];
+ if(y&&y.g)return renderBoard();
+ if(y&&y.c===x.c&&y.l===x.l&&x.l<MAX){cells[j]={c:x.c,l:x.l+1,n:1};cells[i]=null;if(step<=1)step=2;floatTxt(tg,'+1 Lv')}
+ else{cells[j]=x;cells[i]=y}
+ renderAll();hint();
+}
+function serve(k,i,el){
+ if(busy)return;busy=true;const c=custs[k];cells[i]=null;const gain=c.l*15;coins+=gain;served++;if(step<3)step=3;
+ c.say=THANKS[Math.floor(Math.random()*THANKS.length)][I];if(el)floatTxt(el,'+'+gain+' 🪙');
+ renderAll();hint();
+ setTimeout(()=>{const d=$(`[data-cust="${k}"]`);if(d)d.classList.add('leave');
+  setTimeout(()=>{if(served>=GOAL){busy=false;return over(true)}custs[k]=mkCust();custs[k].anim='enter';renderAll();
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{const d2=$(`[data-cust="${k}"]`);if(d2)d2.classList.remove('enter')}));busy=false},280)},700);
+}
+function floatTxt(el,s){const r=el.getBoundingClientRect();const f=document.createElement('div');f.className='fly';f.textContent=s;f.style.left=(r.left+r.width/2-24)+'px';f.style.top=(r.top+10)+'px';document.body.append(f);setTimeout(()=>f.remove(),900)}
+function over(win){
+ $('#endH').textContent=win?t('winH'):t('outH');
+ $('#endP').innerText=(win?t('winP'):t('outP'))+'\n🪙 '+coins+' '+t('coin');
+ $('#endImg').src=win?'../assets/chars/choi.webp':'../assets/chars/mom.webp';
+ $('#end').classList.add('on');
+ if(window.gtag)gtag('event','demo_end',{win,served,lang:L});
+}
+$('#again').onclick=init;
+init();
+</script>
+</body>
+</html>

@@ -15,10 +15,10 @@
 <a class="skip-link" href="#main">본문으로 바로가기</a>
 <header class="header" id="header">
  <a class="brand" href="#home" aria-label="어위즈 게임즈 홈"><span class="brand-word">awiz<span class="brand-dot">✳</span></span><span class="brand-sub">GAMES</span></a>
- <div class="lang-switch" aria-label="Language"><a href="./" hreflang="ko" aria-current="true">KO</a><a href="en/" hreflang="en">EN</a><a href="ja/" hreflang="ja">JA</a></div><nav class="desktop-nav" aria-label="주 메뉴"><a href="#games">우리의 게임</a><a href="#world">분식집 이야기</a><a href="#characters">등장인물</a><a href="#studio">스튜디오</a><a href="#contact">문의하기 <span aria-hidden="true">↗</span></a></nav>
+ <div class="lang-switch" aria-label="Language"><a href="./" hreflang="ko" aria-current="true">KO</a><a href="en/" hreflang="en">EN</a><a href="ja/" hreflang="ja">JA</a></div><nav class="desktop-nav" aria-label="주 메뉴"><a href="#games">우리의 게임</a><a href="#world">분식집 이야기</a><a href="#characters">등장인물</a><a href="play/">1분 체험하기 ▶</a><a href="#studio">스튜디오</a><a href="#contact">문의하기 <span aria-hidden="true">↗</span></a></nav>
  <button class="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
 </header>
-<nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴" hidden><a href="#games">우리의 게임 <span>01</span></a><a href="#world">분식집 이야기 <span>02</span></a><a href="#characters">등장인물</a><a href="#studio">스튜디오 <span>03</span></a><a href="#contact">문의하기 ↗</a></nav>
+<nav class="mobile-nav" id="mobile-nav" aria-label="모바일 메뉴" hidden><a href="#games">우리의 게임 <span>01</span></a><a href="#world">분식집 이야기 <span>02</span></a><a href="#characters">등장인물</a><a href="play/">1분 체험하기 ▶</a><a href="#studio">스튜디오 <span>03</span></a><a href="#contact">문의하기 ↗</a></nav>
 <main id="main">
  <section class="hero" id="home" aria-labelledby="hero-title">
   <picture class="hero-art"><source media="(max-width: 680px)" srcset="assets/portrait.webp"><img src="assets/hero.webp" alt="따뜻한 포장마차에서 손님에게 떡볶이를 건네는 최사장님" width="1795" height="876" fetchpriority="high"></picture>
@@ -27,7 +27,7 @@
    <p class="eyebrow"><span class="signal"></span> 어위즈 게임즈의 첫 번째 이야기</p>
    <h1 id="hero-title">오늘도, 한 판.<br>맛있는 <span>이야기.</span></h1>
    <p class="hero-description">작은 포장마차에서 시작하는 커다란 꿈.<br>최사장네 분식집에 어서 오세요.</p>
-   <div class="hero-actions"><a href="https://play.google.com/store/apps/details?id=com.awiz.ksnack&referrer=utm_source%3Dwebsite" class="button primary" target="_blank" rel="noopener">사전 등록하기 <span aria-hidden="true">↗</span></a><a href="#games" class="button">게임 만나보기</a><button class="watch-button" data-gallery="0"><span class="play-icon" aria-hidden="true">▷</span> 플레이 화면 보기</button></div>
+   <div class="hero-actions"><a href="https://play.google.com/store/apps/details?id=com.awiz.ksnack&referrer=utm_source%3Dwebsite" class="button primary" target="_blank" rel="noopener">사전 등록하기 <span aria-hidden="true">↗</span></a><a href="play/" class="button play-try">1분 체험하기 ▶</a><a href="#games" class="button">게임 만나보기</a><button class="watch-button" data-gallery="0"><span class="play-icon" aria-hidden="true">▷</span> 플레이 화면 보기</button></div>
   </div>
   <div class="hero-bottom shell"><div class="hero-game"><span class="tiny">대표 게임</span><strong>최사장네 분식집</strong><span class="hero-genre">머지 · 경영 · 이야기</span></div><a href="#games" class="scroll-link">아래로 둘러보기 <span aria-hidden="true">↓</span></a><button id="motion-toggle" class="motion-toggle" aria-label="배경 움직임 일시 정지" aria-pressed="false">Ⅱ</button></div>
  </section>
@@ -52,7 +52,7 @@
      <img class="floating-food food-left" src="assets/food-2.webp" alt="" loading="lazy"><img class="floating-food food-right" src="assets/food-rice.webp" alt="" loading="lazy"><span class="screen-note">실제 게임 화면입니다 · 지금 사전 등록 중</span>
     </div>
    </div>
-   <div class="merge-preview"><div><span class="tiny">한 입 미리보기</span><p>같은 음식을 눌러, 합쳐 보세요.</p></div><div class="merge-pieces"><button class="merge-piece" aria-label="첫 번째 떡꼬치 선택" data-piece="0"><img src="assets/food-1.webp" alt="떡꼬치"></button><span aria-hidden="true">+</span><button class="merge-piece" aria-label="두 번째 떡꼬치 선택" data-piece="1"><img src="assets/food-1.webp" alt="떡꼬치"></button><span aria-hidden="true">→</span><div class="merge-result" id="merge-result" aria-live="polite"><span>?</span></div></div><button class="merge-reset" id="merge-reset">다시 해보기 ↺</button><span class="merge-feedback" id="merge-feedback" role="status"></span></div>
+   <div class="merge-preview"><div><span class="tiny">한 입 미리보기</span><p>같은 음식을 눌러, 합쳐 보세요.</p></div><div class="merge-pieces"><button class="merge-piece" aria-label="첫 번째 떡꼬치 선택" data-piece="0"><img src="assets/food-1.webp" alt="떡꼬치"></button><span aria-hidden="true">+</span><button class="merge-piece" aria-label="두 번째 떡꼬치 선택" data-piece="1"><img src="assets/food-1.webp" alt="떡꼬치"></button><span aria-hidden="true">→</span><div class="merge-result" id="merge-result" aria-live="polite"><span>?</span></div></div><a class="button primary play-try" href="play/">1분 체험하기 ▶</a><button class="merge-reset" id="merge-reset">다시 해보기 ↺</button><span class="merge-feedback" id="merge-feedback" role="status"></span></div>
   </div>
  </section>
  <section class="world-section shell section-space" id="world" aria-labelledby="world-title">
