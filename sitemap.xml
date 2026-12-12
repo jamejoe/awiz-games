@@ -1,2 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://jamejoe.github.io/awiz-games/</loc><changefreq>weekly</changefreq></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://jamejoe.github.io/awiz-games/</loc></url>
+  <url><loc>https://jamejoe.github.io/awiz-games/en/</loc></url>
+  <url><loc>https://jamejoe.github.io/awiz-games/ja/</loc></url>
+</urlset>

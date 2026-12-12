@@ -25,3 +25,20 @@ dialog{border:0;color:var(--ink);padding:0}dialog::backdrop{background:#0b100ef0
 .faq-intl{margin-top:2em;padding-top:1.2em;border-top:1px solid rgba(127,127,127,.25)}
 .faq-intl h3{margin:0 0 .4em}
 .faq-intl p{line-height:1.7;opacity:.85}
+/* 12-12 언어 전환 · 등장인물 */
+.lang-switch{display:flex;gap:2px;margin-left:auto;margin-right:28px;font-size:11px;font-weight:700;letter-spacing:.08em;border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang-switch a{padding:5px 9px;border-radius:99px;opacity:.7}.lang-switch a[aria-current]{background:var(--orange);color:#1b140b;opacity:1}
+.chars-section{background:var(--cream);color:#1f2420}
+.chars-section h2{font-size:clamp(32px,5vw,60px);line-height:1.15;margin:14px 0 10px}.ch-intro{color:#5c6259;margin-bottom:36px}
+.ch-main{display:grid;grid-template-columns:220px 1fr;gap:32px;background:#fff;border-radius:22px;padding:28px;box-shadow:0 10px 30px #0000000f;margin-bottom:44px}
+.ch-main img{width:100%;height:auto;align-self:start}.ch-main h3{font-size:30px;margin:6px 0}.ch-lead{line-height:1.8;margin:14px 0}
+.ch-chapters{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.ch-chapters li{background:#f6f1e4;border-radius:12px;padding:10px 12px;font-size:13px;display:flex;flex-direction:column;gap:3px}.ch-chapters b{color:#9a6c37;font-size:11px}
+.ch-thread{margin-top:16px;font-style:italic;color:#5c6259}
+.ch-sub{font-size:20px;margin:0 0 16px}.ch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin-bottom:40px}
+.ch-card{background:#fff;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 6px 18px #0000000d}
+.ch-card img{width:100%;height:220px;object-fit:contain;object-position:center bottom;background:linear-gradient(#fbe9cf,#f6f1e4);padding-top:10px}
+.ch-body{padding:14px 16px 18px}.ch-body h4{font-size:18px;margin:0 0 4px}.ch-meta{font-size:12px;color:#7a7f75}
+.ch-like{font-size:13px;margin:8px 0 0}.ch-like span{font-size:11px;color:#9a6c37;font-weight:700;margin-right:4px}
+.ch-desc{font-size:13.5px;line-height:1.7;margin-top:8px;color:#363b35}.ch-note{font-size:12px;color:#7a7f75}
+@media(max-width:760px){.ch-main{grid-template-columns:1fr;padding:20px}.ch-main img{max-width:180px;margin:auto}.lang-switch{margin-right:12px}.ch-grid{grid-template-columns:1fr 1fr;gap:10px}.ch-card img{height:170px}}
