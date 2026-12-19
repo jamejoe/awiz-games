@@ -1,3 +1,3 @@
 # 오늘도 분식집 (K-Snack Merge)
 
-This site moved to https://awiz-games.github.io/ — see https://awiz-games.github.io/llms.txt
+This site moved to https://awiz.co.kr/ — see https://awiz.co.kr/llms.txt
